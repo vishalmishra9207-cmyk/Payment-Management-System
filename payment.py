@@ -12,3 +12,4 @@ class Payment(ABC):
 
     def get_payment_details(self):
         return self.payment_id , self.amount
+
