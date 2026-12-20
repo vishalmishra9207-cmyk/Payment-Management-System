@@ -1,0 +1,33 @@
+
+class TransactionManager:
+
+    def __init__(self):
+        self.transactions = []
+
+    def add_transaction(self, payment):
+        self.transactions.append(payment)
+
+    def process_payment(self, payment):
+        payment_process = payment.make_payment()
+
+        if "successful" in payment_process.lower():
+            status = "Success"
+        else:
+            status = "Failed"
+
+        payment.status = status
+
+        self.add_transaction(payment)
+        return payment_process
+
+    def show_transactions(self):
+
+        if not self.transactions:
+            print("No transactions found")
+            return
+
+        for payment in self.transactions:
+            print(f"Transaction ID: {payment.payment_id}")
+            print(f"Amount: {payment.amount}")
+            print(f"Status: {payment.status}")
+            print("----------------------")

@@ -1,18 +1,15 @@
+
 from upi_payments import UPIPayment
 from card_payment import CardPayment
+from transaction import TransactionManager
 
+manager = TransactionManager()
 
-pay = UPIPayment("TXN101",500,"vishal@upi")
+upi_pay = UPIPayment("TXN101", 500, "vishal@upi")
+card_pay = CardPayment("TXN201", 1000, "1234567890123456")
 
-print(pay.make_payment())
+print(manager.process_payment(upi_pay))
+print(manager.process_payment(card_pay))
 
-
-payment_details = pay.get_payment_details()
-
-print(f"Transaction id : {payment_details[0]} ")
-print(f"Transaction amount : {payment_details[1]} ")
-
-
-card_pay = CardPayment("TXN201", 500, "1234567890123456")
-
-print(card_pay.make_payment())
+print("\n----- Transaction History -----")
+manager.show_transactions()
