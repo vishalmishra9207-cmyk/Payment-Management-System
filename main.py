@@ -13,3 +13,12 @@ print(manager.process_payment(card_pay))
 
 print("\n----- Transaction History -----")
 manager.show_transactions()
+
+print(manager.refund_payment("TXN101"))
+manager.show_transactions()
+
+print(manager.refund_payment("TXN101"))
+manager.show_transactions()
+
+
+print(manager.refund_payment("TXN101"))

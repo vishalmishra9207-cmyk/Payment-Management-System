@@ -1,4 +1,3 @@
-
 class TransactionManager:
 
     def __init__(self):
@@ -31,3 +30,22 @@ class TransactionManager:
             print(f"Amount: {payment.amount}")
             print(f"Status: {payment.status}")
             print("----------------------")
+
+
+    def refund_payment(self,payment_id):
+        for payment in self.transactions:
+            if payment.payment_id == payment_id:
+
+                if payment.status == "Success":
+                    payment.status = "Refunded"
+                    return "Refund Succesful"
+
+                elif payment.status == "Refunded":
+                    return "Already refunded"
+
+                else :
+                    return "Failed payment can't initiate refund"
+
+
+        return "Transaction Not Found"
+
