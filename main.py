@@ -22,3 +22,5 @@ manager.show_transactions()
 
 
 print(manager.refund_payment("TXN101"))
+
+manager.payment_report()

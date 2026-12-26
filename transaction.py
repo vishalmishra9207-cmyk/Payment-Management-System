@@ -48,4 +48,52 @@ class TransactionManager:
 
 
         return "Transaction Not Found"
+    
+
+    def payment_report(self):
+        total_transactions  = len(self.transactions)
+        print(f"Total number of transactions is {total_transactions}")
+
+        success_count = 0 
+
+        for payment in self.transactions:
+
+            if payment.status == "Success":
+                success_count += 1 
+
+        print(f"Total sucessful transaction is : {success_count}")
+
+
+
+        failed_count = 0
+
+
+        for payment in self.transactions :
+
+            if payment.status == "Failed":
+                failed_count += 1
+
+        print(f"Total failed transaction is : {failed_count}")
+
+        refund_count = 0 
+
+        for payment in self.transactions :
+
+            if payment.status == "Refunded":
+
+                refund_count += 1
+
+        print(f"Total number of refund count is : {refund_count}")
+
+
+        total_amount = 0
+
+        for payment in self.transactions:
+            if payment.status == "Success":
+                total_amount += payment.amount
+
+        print(f"Total amount for transactions is {total_amount}")
+
+
+    
 
